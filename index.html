@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Search Popup - Local Debugging</title>
+
+    <script>
+        // אובייקט מדמה עבור chrome.runtime
+        window.chrome = {
+            runtime: {
+                // מדמה את הפונקציה getURL כדי להפנות לקובץ הלוגו המקומי
+                getURL: (path) => {
+                    // אם יש לך קובץ בשם logo.png באותה תיקייה
+                    return path; 
+                }
+            },
+            // אובייקט מדמה עבור chrome.storage
+            storage: {
+                local: {
+                    // מדמה אחזור: קורא מ-localStorage (שמירה מקומית של הדפדפן)
+                    get: (keys, callback) => {
+                        const results = {};
+                        keys.forEach(key => {
+                            results[key] = localStorage.getItem(key) || undefined;
+                        });
+                        callback(results);
+                    },
+                    // מדמה שמירה: שומר ב-localStorage
+                    set: (items, callback) => {
+                        for (const key in items) {
+                            localStorage.setItem(key, items[key]);
+                        }
+                        if (callback) callback();
+                    }
+                }
+            }
+        };
+    </script>
+    
+    <link rel="stylesheet" href="content.css">
+    
+    <style>
+        /* סגנונות עזר כדי שהפופאפ יוצג יפה במרכז המסך לצורך בדיקה */
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5;
+        }
+
+        /* מאפשר לפופאפ להיות גלוי במרכז הדף במקום במיקום הקבוע */
+        #smart-search-popup {
+            position: relative !important; /* משנה מ-fixed ל-relative לצורך תצוגה מרכזית */
+            top: auto !important;
+            left: auto !important;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <script src="content.js"></script>
+</body>
+</html>

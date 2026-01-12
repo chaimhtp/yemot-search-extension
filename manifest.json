@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "חיפוש חכם",
+  "version": "1.0",
+  "description": "תוסף חיפוש עם API מותאם אישית",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.call2all.co.il/yemot-admin-g1/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "logo.png",
+      "48": "logo.png",
+      "128": "logo.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.call2all.co.il/yemot-admin-g1/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["logo.png"],
+      "matches": [
+        "https://www.call2all.co.il/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "logo.png",
+    "48": "logo.png",
+    "128": "logo.png"
+  }
+}
